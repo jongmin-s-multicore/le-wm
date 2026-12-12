@@ -48,7 +48,7 @@ All four environments use the same settings. Only the action dimension changes.
 | LR schedule | Linear warmup over the first 1% of steps, then cosine decay. Updated every step |
 | Batch, precision | 128, bf16, gradient clipping 1.0 |
 | Epochs | 10 in the paper, 100 in the config |
-| Steps per epoch | TwoRoom 5,138, Reacher 12,796, PushT 13,933 |
+| Steps per epoch | TwoRoom 5,138, Reacher 12,796, Cube 12,796, PushT 13,933 |
 | SIGReg | $\lambda$ 0.09 (0.1 in the paper text), 1024 projections |
 
 - Epochs: the authors set a 100-epoch schedule and stopped at 10 ([#52](https://github.com/lucas-maes/le-wm/issues/52)). The learning rate is still about 98% of its peak at that point. Setting `max_epochs` to 10 gives a different schedule.
@@ -64,9 +64,9 @@ The authors release one dataset per environment in the Hugging Face collection [
 | TwoRoom | 2D navigation. The agent passes a door to reach a goal in the other room | Noisy heuristic: door first, then goal | 10,000 | 31–101, mean 92 | 2-D, [-1, 1] | proprio (agent position, 2-D) | 3.4 GB / 12.8 GB |
 | Reacher (DMC) | Match a 2-joint arm to a target pose | SAC in the paper. The released actions are uniform random in [-1, 1] | 10,000 | 201 | 2-D, [-1, 1] | observation (6-D) | 23.8 GB / 98.9 GB |
 | PushT | 2D manipulation. Push a T block to a target pose | Expert demonstrations, DINO-WM PushT train split | 18,685 | 49–246, mean 125 | 2-D, -1.5 to 2.0 | proprio (4-D), state (7-D) | 13.1 GB / 46.3 GB |
-| OGBench-Cube | 3D manipulation. A robot arm picks up a cube and places it at a target | OGBench data-collection heuristic | 10,000 | 200 | 5-D | observation, proprio | 46.2 GB / – |
+| OGBench-Cube | 3D manipulation. A robot arm picks up a cube and places it at a target | OGBench data-collection heuristic | 10,000 | 201 | 5-D, [-1, 1] | observation (28-D), proprio (19-D, all `proprio_*` columns) | 46.2 GB / 101.9 GB |
 
-PushT is the DINO-WM PushT train split. The paper reports 20,000 episodes with mean length 196, while the file has 18,685 with mean length 125. Reacher actions in the file are uniform random, while the paper describes SAC data ([#98](https://github.com/lucas-maes/le-wm/issues/98)). The Cube episode count and length are the paper's values (Appendix E).
+PushT is the DINO-WM PushT train split. The paper reports 20,000 episodes with mean length 196, while the file has 18,685 with mean length 125. Reacher actions in the file are uniform random, while the paper describes SAC data ([#98](https://github.com/lucas-maes/le-wm/issues/98)).
 
 ## References
 
