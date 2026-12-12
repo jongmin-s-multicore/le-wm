@@ -38,10 +38,11 @@ Stack Cube 의 LeWM encoder 는 학습 중간 (epoch 44 와 88 사이) 부터 ep
 | ‖z_last − z_first‖ | 19.0 | 16.5 | 15.7 | 1.8 |
 
 - 전체 분산이 1 이라서 SIGReg 는 만족된다. 서로 다른 두 episode 의 embedding 거리는 평균 19.6 으로, 독립인 N(0, I) 두 점의 거리 (√(2·192) ≈ 19.6) 와 같다.
-- 옮겨지는 cube 는 256 px frame 에서 124 px 움직이지만 embedding 은 1.8 움직인다. Cube 위치는 episode 평균 embedding 에서 R² 0.17 이하로 읽힌다.
-- Embedding 은 episode 마다 조금씩 다른 camera 위치와 방 배경으로 정해진다. 방 모서리 색은 linear probe 로 R² 0.88 로 읽힌다. 방 배경의 pixel 당 평균 절대 차는 embedding 이 가장 가까운 episode 와 0.23 grey level, 무작위 episode 와 30.5 다 (중앙값).
+- 옮겨지는 cube 는 256 px frame 에서 124 px 움직이지만 embedding 은 1.8 움직인다. Cube 위치는 episode 평균 embedding 에서 R² 0.04 이하로 읽힌다.
+- Embedding 은 episode 마다 조금씩 다른 camera 위치와 방 배경으로 정해진다. 방 모서리 색은 linear probe 로 R² 0.60–0.64 로 읽힌다. 방 배경의 pixel 당 평균 절대 차는 다른 장면 가운데 embedding 이 가장 가까운 episode 와 13.1 grey level, 무작위 episode 와 30.6 이다 (중앙값).
 - 이 상태는 prediction loss 와 SIGReg 를 함께 작게 만든다. Validation loss 는 끝까지 줄어서 loss 로는 알 수 없다. [Sobal et al. 2022](https://arxiv.org/abs/2211.10831) 에서도 VICReg, SimCLR 로 학습한 JEPA 가 고정된 배경을 표현하고 움직이는 점은 표현하지 않았다.
-- Test split 에는 첫 frame 이 같은 episode 쌍이 88개 있다 (InD 17, OoD 71).
+- Test split 에는 첫 frame 이 같은 episode 쌍이 88개 있다 (InD 17, OoD 71). 방 배경과 초록 cube 위치가 같은 episode 를 한 장면으로 보면 episode 338개는 장면 169개다. 위의 R² 는 한 장면의 episode 를 모두 한 fold 에 넣은 값과 장면마다 episode 하나만 쓴 값이고, 배경 차이는 다른 장면끼리만 비교한 값이다.
+- 정정 (2026-12-12): 처음에는 같은 장면이 여러 번 나오는 것을 고려하지 않고 구해서 cube 위치 R² 0.17 이하, 방 모서리 색 R² 0.88, 배경 차이 0.23 으로 적었다. Embedding 이 방 배경을 담고 cube 위치는 담지 않는다는 결론은 같다.
 
 ## Setup
 

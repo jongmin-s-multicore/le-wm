@@ -25,3 +25,19 @@ room-background MAD to embedding-NN: median 0.23 | random pair median 30.53
 Spearman(embedding distance, whole first-frame distance) = 0.043 | room background only = 0.049
 twin pair splits: {np.str_('ind_test/ind_test'): np.int64(17), np.str_('ood_test/ood_test'): np.int64(71)}
 embedding distance within twin pairs: median 0.21 | all pairs median 19.77
+=== stack_scenes.py
+338 episodes, 169 scenes; 271 episodes share their scene with another one. Background difference within a scene at most 0.29, between scenes at least 3.74 grey levels
+green cube start within a scene: at most 0.65 px apart (256 px frame)
+  embedding distance, same scene, same yellow start       88 pairs, median 0.21
+  embedding distance, same scene, other yellow start     205 pairs, median 0.15
+  embedding distance, other scene                      56660 pairs, median 19.78
+room-background difference to the nearest embedding of another scene: median 13.1 | all pairs of different scenes: median 30.6
+R2 of a ridge probe on the episode-mean embedding, mean over 5 fold seeds
+                         random folds | one scene in one fold | one episode per scene (n = 169)
+  stationary cube x              0.06 |                 -0.03 |                  0.03
+  stationary cube y              0.16 |                 -1.13 |                 -0.03
+  moved cube start x            -0.01 |                 -0.03 |                 -0.02
+  moved cube start y            -0.01 |                 -0.09 |                 -0.02
+  moved cube end x              -0.01 |                 -0.02 |                  0.04
+  moved cube end y               0.05 |                 -0.04 |                 -0.03
+  room corner mean R             0.89 |                  0.60 |                  0.64
