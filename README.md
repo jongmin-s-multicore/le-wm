@@ -2,6 +2,8 @@
 
 LeWM 을 [ACWM-Phys](https://huggingface.co/datasets/t1an/ACWM-Phys) environment 4개 (Cloth Move, Push Sand, Stack Cube, Pour Water) 의 InD 학습 데이터로 학습하고, OoD test 에서 물체 양을 어떻게 예측하는지 DINO-WM 과 비교했다. DINO-WM 결과는 [jongmin-s-multicore/thread0#6](https://github.com/jongmin-s-multicore/thread0/issues/6) 의 것이다. DINO-WM 은 DINOv2 encoder 를 고정하고 predictor 만 학습한다. LeWM 은 encoder (ViT-tiny) 와 predictor 를 pixel 에서 scratch 부터 함께 학습한다.
 
+학습한 LeWM checkpoint 와 평가 출력은 Hugging Face [`hanbin5/lewm-acwm-phys`](https://huggingface.co/hanbin5/lewm-acwm-phys) 에 있다.
+
 ## Results
 
 Rollout 의 물체 양 (pixel 수) 이다. Rollout 은 첫 real frame 과 모든 action 으로 예측한다. Cloth Move, Push Sand 는 마지막 frame (60), Pour Water 는 frame 250–295 의 평균이다. 괄호는 real 대비 비율이다.
@@ -68,7 +70,7 @@ ACWM-Phys 는 simulator 를 공개하지 않아서 planning 은 평가하지 않
 | `acwm/results/temporal_collapse/` | Stack Cube 분석 script 와 출력 (`output.txt`) |
 | `assets/lewm_acwm_cloth_curves.png` | Cloth Move 그림. `acwm/results/plot_curves.py` 로 만든다 |
 
-Script 들이 읽는 frame 별 embedding 파일 (`eval_<env>.npz`, `dinowm_cloth_latents.npz`, 합계 약 110 MB) 은 git 에 넣지 않았다.
+Script 들이 읽는 frame 별 embedding 파일 (`eval_<env>.npz`, `dinowm_cloth_latents.npz`, 합계 약 110 MB) 은 git 에 넣지 않았다. `eval_<env>.npz` 는 Hugging Face [`hanbin5/lewm-acwm-phys`](https://huggingface.co/hanbin5/lewm-acwm-phys) 의 `runs/20261020T152754Z/lewm_<env>/` 에 있다.
 
 ## Reproduce
 
